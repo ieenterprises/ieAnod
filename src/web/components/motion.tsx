@@ -39,25 +39,7 @@ export function NodGlyph({
     if (prefersReducedMotion()) setPhase(thinking ? 'spin' : 'rest');
     else if (thinking) setPhase((current) => (current === 'rest' ? 'spin' : current));
   }, [thinking]);
-  const circle = (
-    <circle
-      cx="25"
-      cy="6"
-      r="4"
-      className={cn(
-        mode === 'idle' && phase === 'rest' && 'ob-glyph-pulse',
-        orbiting && (waiting ? 'ob-glyph-waiting' : progress < 1 && 'ob-glyph-receiving'),
-      )}
-      fill="var(--brand-pink)"
-    />
-  );
-  const dot = reaction ? (
-    <g key={reaction.count} className="ob-glyph-react" data-reaction={reaction.kind}>
-      {circle}
-    </g>
-  ) : (
-    circle
-  );
+  void reaction;
   return (
     <svg
       className={cn(
@@ -120,7 +102,6 @@ export function NodGlyph({
             setPhase(live.current.thinking ? 'spin' : 'rest');
         }}
       >
-        {mode !== 'still' && dot}
       </g>
     </svg>
   );
