@@ -26,8 +26,8 @@ function DesktopNotificationPrompt({ ownerId, messageId }: { ownerId: string; me
   return (
     <aside className="notification-choice" aria-label="Notifications">
       <div className="notification-choice-copy">
-        <strong>Get notified by Nod</strong>
-        <p>Let Nod tell you when a reply is ready while you’re away.</p>
+        <strong>Get notified by ieAnod</strong>
+        <p>Let ieAnod tell you when a reply is ready while you’re away.</p>
       </div>
       <div className="notification-choice-actions">
         <Button

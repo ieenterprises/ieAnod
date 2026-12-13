@@ -24,7 +24,7 @@ export function desktopTrash(): Trash {
     ready: async () => Boolean(parent),
     put: (path, signal) =>
       new Promise<void>((resolve, reject) => {
-        if (!parent) return reject(new Error('The Trash needs Nod desktop.'));
+        if (!parent) return reject(new Error('The Trash needs ieAnod desktop.'));
         if (signal?.aborted) return reject(signal.reason);
         const id = randomUUID();
         const timer = setTimeout(() => {

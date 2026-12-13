@@ -590,7 +590,7 @@ export async function createVault(pool: Pool, options: VaultOptions) {
       .catch(() => {
         keyPromise = undefined;
         throw new VaultError(
-          'Nod can’t open your Vault. Restore the Vault key and restart Nod.',
+          'ieAnod can’t open your Vault. Restore the Vault key and restart ieAnod.',
           503,
         );
       });
@@ -1474,7 +1474,7 @@ export async function createVault(pool: Pool, options: VaultOptions) {
     if (!(error instanceof PasswordManagerError)) throw error;
     throw new VaultError(
       error.reason === 'unavailable'
-        ? `Nod can’t reach ${name} on this computer. Open ${name}, sign in, and turn on Settings → Developer → Integrate with other apps. (${error.message})`
+        ? `ieAnod can’t reach ${name} on this computer. Open ${name}, sign in, and turn on Settings → Developer → Integrate with other apps. (${error.message})`
         : error.message,
       error.reason === 'missing' ? 409 : 502,
     );

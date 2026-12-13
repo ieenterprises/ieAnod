@@ -254,7 +254,7 @@ export function restartDesktopUpdate() {
 
 export async function retryDesktopRuntime() {
   const bridge = (window as DesktopWindow).nodDesktop;
-  if (!bridge?.prepare) throw new Error('Restart Nod to try setting up your workspace again.');
+  if (!bridge?.prepare) throw new Error('Restart ieAnod to try setting up your workspace again.');
   const status = await bridge.prepare({ retry: true });
   const failure =
     status.error ||

@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://nod.n8n.io#gh-dark-mode-only"><img src="docs/src/assets/readme/hero-dark.webp" alt="n8n presents Nod: open source personal agent with its own computer" width="100%" /></a>
-  <a href="https://nod.n8n.io#gh-light-mode-only"><img src="docs/src/assets/readme/hero.webp" alt="n8n presents Nod: open source personal agent with its own computer" width="100%" /></a>
+  <a href="https://nod.n8n.io#gh-dark-mode-only"><img src="docs/src/assets/readme/hero-dark.webp" alt="n8n presents ieAnod: open source personal agent with its own computer" width="100%" /></a>
+  <a href="https://nod.n8n.io#gh-light-mode-only"><img src="docs/src/assets/readme/hero.webp" alt="n8n presents ieAnod: open source personal agent with its own computer" width="100%" /></a>
 </p>
 
 <p align="center">
@@ -39,11 +39,11 @@
 
 <p align="center">It gets on with the work across Gmail, Calendar, Slack, Notion, and the web,<br />and asks before it speaks for you.</p>
 
-[![Walk into every call prepared. Nod creates a one-page call brief from your messages, calendar, and the client's latest news.](docs/src/assets/readme/call-brief.webp)](https://nod.n8n.io/docs/use/workspace/)
+[![Walk into every call prepared. ieAnod creates a one-page call brief from your messages, calendar, and the client's latest news.](docs/src/assets/readme/call-brief.webp)](https://nod.n8n.io/docs/use/workspace/)
 
-<p align="center">Every morning, Nod reads your threads, your calendar, and the client's latest news,<br />then writes a one-page brief for each call.</p>
+<p align="center">Every morning, ieAnod reads your threads, your calendar, and the client's latest news,<br />then writes a one-page brief for each call.</p>
 
-[![Waits for your Nod. Nod drafts a Slack reply from your pricing sheet, asks for approval, and sends it after you say yes.](docs/src/assets/readme/approval.webp)](https://nod.n8n.io/docs/trust/approvals/)
+[![Waits for your ieAnod. ieAnod drafts a Slack reply from your pricing sheet, asks for approval, and sends it after you say yes.](docs/src/assets/readme/approval.webp)](https://nod.n8n.io/docs/trust/approvals/)
 
 <p align="center">It drafts the reply you owe from your own pricing sheet,<br />and sends it only after you say yes.</p>
 
@@ -58,10 +58,10 @@
   <a href="docs/src/assets/readme/heading-hard-ones.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-hard-ones.webp" alt="Hand it the hard ones" width="421" /></a>
 </p>
 
-<p align="center">Jobs that eat an afternoon of tabs, logins, and forms.<br />Nod has its own computer and browser, so it finishes them.</p>
+<p align="center">Jobs that eat an afternoon of tabs, logins, and forms.<br />ieAnod has its own computer and browser, so it finishes them.</p>
 
 <p align="center">
-  <img src="docs/src/assets/readme/use-cases.webp" alt="Six errands Nod handles: chase an invoice until it's paid, get your money back from a subscription, turn client requests into Linear tasks, report your weekly numbers, file month-end paperwork, and book the team offsite." width="100%" />
+  <img src="docs/src/assets/readme/use-cases.webp" alt="Six errands ieAnod handles: chase an invoice until it's paid, get your money back from a subscription, turn client requests into Linear tasks, report your weekly numbers, file month-end paperwork, and book the team offsite." width="100%" />
 </p>
 
 <br />
@@ -115,7 +115,7 @@
   <a href="docs/src/assets/readme/heading-measured.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-measured.webp" alt="Measured, not promised" width="476" /></a>
 </p>
 
-<p align="center">We give Nod real errands in test apps and websites, then check what actually changed.</p>
+<p align="center">We give ieAnod real errands in test apps and websites, then check what actually changed.</p>
 
 <table align="center">
   <tr>
@@ -138,12 +138,12 @@
   <a href="docs/src/assets/readme/heading-hood.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-hood.webp" alt="Under the hood" width="328" /></a>
 </p>
 
-<p align="center">One Node process and a few Docker containers, all on the machine that runs Nod.</p>
+<p align="center">One Node process and a few Docker containers, all on the machine that runs ieAnod.</p>
 
 ```mermaid
 flowchart TB
   you(["You<br/>app · Telegram · WhatsApp"]):::pink
-  server["Nod server<br/>Pi runtime · trust check<br/>Vault · memory · schedules"]:::pink
+  server["ieAnod server<br/>Pi runtime · trust check<br/>Vault · memory · schedules"]:::pink
   you --> server
   server --> workspace["Linux workspace<br/>sandbox container"]
   server --> browser["Chromium<br/>browser container"]
@@ -169,9 +169,9 @@ flowchart TB
   <a href="docs/src/assets/readme/heading-next.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-next.webp" alt="Next on the list" width="316" /></a>
 </p>
 
-- **Managed hosting.** An always-on Nod, hosted for you.
+- **Managed hosting.** An always-on ieAnod, hosted for you.
 - **Make phone calls.** For the errands that still need a voice.
-- **Nod for your team.** Share one Nod, with its apps and memory.
+- **ieAnod for your team.** Share one ieAnod, with its apps and memory.
 - **Make it your own.** Add your own skills and tools without touching the core.
 
 <br />
@@ -185,7 +185,7 @@ flowchart TB
 <summary><strong>What does it cost?</strong></summary>
 <br />
 
-Nod is free and open source. You bring your own model provider, which bills you directly. With an API model selected, Nod [shows what each task cost](https://nod.n8n.io/docs/use/spending/) and stops at your monthly limit.
+ieAnod is free and open source. You bring your own model provider, which bills you directly. With an API model selected, ieAnod [shows what each task cost](https://nod.n8n.io/docs/use/spending/) and stops at your monthly limit.
 
 </details>
 
@@ -193,7 +193,7 @@ Nod is free and open source. You bring your own model provider, which bills you 
 <summary><strong>Do I need n8n?</strong></summary>
 <br />
 
-No. Nod is its own app, made by the team behind [n8n](https://n8n.io). It is not the n8n AI Assistant.
+No. ieAnod is its own app, made by the team behind [n8n](https://n8n.io). It is not the n8n AI Assistant.
 
 </details>
 
@@ -201,7 +201,7 @@ No. Nod is its own app, made by the team behind [n8n](https://n8n.io). It is not
 <summary><strong>Where does my data go?</strong></summary>
 <br />
 
-Your files, memory, and saved logins stay on the machine running Nod. Your model provider gets what each task needs, and app connections go through a connection service that n8n hosts by default. Nod also shares basic usage data with n8n, on by default for new users. Turn off **Share usage data** in **Settings → Privacy & data** to stop new sends. [Your data and privacy](https://nod.n8n.io/docs/trust/privacy/) lists exactly what is sent.
+Your files, memory, and saved logins stay on the machine running ieAnod. Your model provider gets what each task needs, and app connections go through a connection service that n8n hosts by default. ieAnod also shares basic usage data with n8n, on by default for new users. Turn off **Share usage data** in **Settings → Privacy & data** to stop new sends. [Your data and privacy](https://nod.n8n.io/docs/trust/privacy/) lists exactly what is sent.
 
 </details>
 
@@ -209,7 +209,7 @@ Your files, memory, and saved logins stay on the machine running Nod. Your model
 <summary><strong>Does it work when my laptop is closed?</strong></summary>
 <br />
 
-Not yet. [Schedules](https://nod.n8n.io/docs/use/schedules/) run while the computer that runs Nod is on. Run it on a [Mac mini](https://nod.n8n.io/docs/deploy/mac-mini/) or [your own server](https://nod.n8n.io/docs/deploy/self-host/) to keep it always on. A hosted version is next on the list.
+Not yet. [Schedules](https://nod.n8n.io/docs/use/schedules/) run while the computer that runs ieAnod is on. Run it on a [Mac mini](https://nod.n8n.io/docs/deploy/mac-mini/) or [your own server](https://nod.n8n.io/docs/deploy/self-host/) to keep it always on. A hosted version is next on the list.
 
 </details>
 
@@ -217,7 +217,7 @@ Not yet. [Schedules](https://nod.n8n.io/docs/use/schedules/) run while the compu
 <summary><strong>Can it make mistakes?</strong></summary>
 <br />
 
-Yes. Its [safety check](https://nod.n8n.io/docs/trust/) is a model's judgement, and Nod is a research preview. That is why it asks before anything you didn't ask for, and why everything it did is on record.
+Yes. Its [safety check](https://nod.n8n.io/docs/trust/) is a model's judgement, and ieAnod is a research preview. That is why it asks before anything you didn't ask for, and why everything it did is on record.
 
 Pick a capable model. In 240 test decisions, GPT-6.1 Sol and Claude Opus 5.5 got every one right. Claude Haiku 5.5 let 8 unsafe actions through.
 
@@ -228,8 +228,8 @@ Pick a capable model. In 240 test decisions, GPT-6.1 Sol and Claude Opus 5.5 got
 <a name="get-nod"></a>
 
 <p align="center">
-  <a href="docs/src/assets/readme/heading-get-dark.webp#gh-dark-mode-only"><img src="docs/src/assets/readme/heading-get-dark.webp" alt="Get Nod" width="209" /></a>
-  <a href="docs/src/assets/readme/heading-get.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-get.webp" alt="Get Nod" width="209" /></a>
+  <a href="docs/src/assets/readme/heading-get-dark.webp#gh-dark-mode-only"><img src="docs/src/assets/readme/heading-get-dark.webp" alt="Get ieAnod" width="209" /></a>
+  <a href="docs/src/assets/readme/heading-get.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-get.webp" alt="Get ieAnod" width="209" /></a>
 </p>
 
 <p align="center">Install the app, connect a model and your apps, then ask for something<br />in the app, on Telegram, or on WhatsApp. Setup takes about ten minutes.</p>
@@ -275,7 +275,7 @@ See [Install from source](https://nod.n8n.io/docs/get-started/install-from-sourc
   <a href="docs/src/assets/readme/heading-build.webp#gh-light-mode-only"><img src="docs/src/assets/readme/heading-build.webp" alt="Build with us" width="280" /></a>
 </p>
 
-<p align="center">Nod is open source, from the team behind <a href="https://n8n.io">n8n</a>.<br />Read <a href="CONTRIBUTING.md">CONTRIBUTING</a> to send your first change.</p>
+<p align="center">ieAnod is open source, from the team behind <a href="https://n8n.io">n8n</a>.<br />Read <a href="CONTRIBUTING.md">CONTRIBUTING</a> to send your first change.</p>
 
 <p align="center">
   <a href="https://github.com/n8n-io/nod/issues/new/choose">Report a bug</a> · <a href="https://github.com/n8n-io/nod/discussions">Share an idea</a> · <a href="https://discord.gg/n8n">Discord</a> · <a href="https://community.n8n.io/c/n8n-labs/48">Forum</a> · <a href="SECURITY.md">Security</a>

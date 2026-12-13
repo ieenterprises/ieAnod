@@ -32,12 +32,12 @@ export function DesktopUpdateToast() {
   const version = status.readyVersion;
 
   return (
-    <aside className="desktop-update-toast" role="status" aria-label="Nod update">
+    <aside className="desktop-update-toast" role="status" aria-label="ieAnod update">
       <span className="desktop-update-toast-icon" aria-hidden="true">
         <ArrowUp size={14} />
       </span>
       <div className="desktop-update-toast-content">
-        <strong>Nod {version} is ready</strong>
+        <strong>ieAnod {version} is ready</strong>
         <p>
           Restart to use the new version.{' '}
           <a
@@ -48,7 +48,7 @@ export function DesktopUpdateToast() {
             Release notes
           </a>
         </p>
-        {failed && <p role="alert">Nod could not restart. Try again.</p>}
+        {failed && <p role="alert">ieAnod could not restart. Try again.</p>}
         <div className="desktop-update-toast-actions">
           <Button
             type="button"

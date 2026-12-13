@@ -120,7 +120,7 @@ export function NodGlyph({
             setPhase(live.current.thinking ? 'spin' : 'rest');
         }}
       >
-        {dot}
+        {mode !== 'still' && dot}
       </g>
     </svg>
   );

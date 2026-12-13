@@ -98,7 +98,7 @@ function fieldValue(record: Record<string, unknown>, names: string[]) {
 const verificationHidden =
   'Verification email content is private. Use sign_in with emailCode:true to retrieve and enter its code.';
 const uncheckedHidden =
-  'Nod could not check whether this email is for signing in, so its content is private.';
+  'ieAnod could not check whether this email is for signing in, so its content is private.';
 
 export function hiddenEmail(value: unknown) {
   const message = (value as { message?: unknown } | null)?.message;

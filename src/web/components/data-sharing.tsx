@@ -58,13 +58,13 @@ export function DataSharing({
     <Dialog>
       <DialogTrigger asChild>
         <button type="button" className={className}>
-          How Nod uses your data
+          How ieAnod uses your data
         </button>
       </DialogTrigger>
       <DialogContent className="data-sharing">
-        <DialogTitle>How Nod uses your data</DialogTitle>
+        <DialogTitle>How ieAnod uses your data</DialogTitle>
         <DialogDescription>
-          A little data shows the Nod team at n8n where Nod gets stuck, so they can make it better.
+          A little data shows the ieAnod team at n8n where ieAnod gets stuck, so they can make it better.
         </DialogDescription>
         <ul>
           {usage !== undefined && (
@@ -76,7 +76,7 @@ export function DataSharing({
           )}
           {traces !== undefined && (
             <Item icon={MessageSquareText} title="Conversation traces" state={state(traces)}>
-              Your chats with Nod, after it removes the personal details it can recognize. It can
+              Your chats with ieAnod, after it removes the personal details it can recognize. It can
               miss some. Deleted after 14 days and never used to train AI.
             </Item>
           )}

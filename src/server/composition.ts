@@ -1357,7 +1357,7 @@ async function initializeApplication(
                           .catch((error: unknown) => {
                             throw Object.assign(
                               new Error(
-                                `Nod could not check the selected Gmail account for deletion: ${safeIntegrationFailure(error)}`,
+                                `ieAnod could not check the selected Gmail account for deletion: ${safeIntegrationFailure(error)}`,
                               ),
                               { notRun: true },
                             );
@@ -1398,7 +1398,7 @@ async function initializeApplication(
                             .catch((error: unknown) => {
                               throw Object.assign(
                                 new Error(
-                                  `Nod could not recheck permission to read the Gmail draft before deletion: ${safeIntegrationFailure(error)}`,
+                                  `ieAnod could not recheck permission to read the Gmail draft before deletion: ${safeIntegrationFailure(error)}`,
                                 ),
                                 { notRun: true },
                               );
@@ -1406,7 +1406,7 @@ async function initializeApplication(
                           if (readVerdict.confirm)
                             throw Object.assign(
                               new Error(
-                                'Nod could not authorize a fresh Gmail draft read before deletion.',
+                                'ieAnod could not authorize a fresh Gmail draft read before deletion.',
                               ),
                               { notRun: true },
                             );
@@ -1423,7 +1423,7 @@ async function initializeApplication(
                             .catch((error: unknown) => {
                               throw Object.assign(
                                 new Error(
-                                  `Nod could not recheck the Gmail draft before deletion: ${safeIntegrationFailure(error)}`,
+                                  `ieAnod could not recheck the Gmail draft before deletion: ${safeIntegrationFailure(error)}`,
                                 ),
                                 { notRun: true },
                               );
@@ -1433,7 +1433,7 @@ async function initializeApplication(
                             .catch((error: unknown) => {
                               throw Object.assign(
                                 new Error(
-                                  `Nod could not record the Gmail draft read before deletion: ${safeIntegrationFailure(error)}`,
+                                  `ieAnod could not record the Gmail draft read before deletion: ${safeIntegrationFailure(error)}`,
                                 ),
                                 { notRun: true },
                               );
@@ -1442,7 +1442,7 @@ async function initializeApplication(
                           if (!currentTarget)
                             throw Object.assign(
                               new Error(
-                                'Nod could not verify the Gmail draft before deletion. Ask again before deleting it.',
+                                'ieAnod could not verify the Gmail draft before deletion. Ask again before deleting it.',
                               ),
                               { notRun: true },
                             );
@@ -2418,7 +2418,7 @@ async function initializeApplication(
           const item = deletingDraft ? 'draft' : 'message';
           const connectionId = prepared.connectionId;
           if (typeof itemId !== 'string' || !itemId.trim() || typeof connectionId !== 'string')
-            throw new Error(`Nod cannot identify the Gmail ${item} proposed for deletion.`);
+            throw new Error(`ieAnod cannot identify the Gmail ${item} proposed for deletion.`);
           deleteBinding = await integrations.binding(connectionId);
           if (!deleteBinding)
             throw new Error('The selected Gmail account is no longer available for deletion.');
@@ -2441,10 +2441,10 @@ async function initializeApplication(
           if (readVerdict.confirm)
             throw new Error(
               readVerdict.reason === 'rule'
-                ? `Your rules require confirmation before reading this Gmail ${item}, so Nod did not identify it or propose deletion. Allow this read in your rules before asking to delete it.`
+                ? `Your rules require confirmation before reading this Gmail ${item}, so ieAnod did not identify it or propose deletion. Allow this read in your rules before asking to delete it.`
                 : deletingDraft
-                  ? 'Nod could not authorize the Gmail draft read needed to identify this draft, so it did not propose deletion.'
-                  : 'Nod could not authorize the Gmail metadata read needed to identify this message, so it did not propose deletion.',
+                  ? 'ieAnod could not authorize the Gmail draft read needed to identify this draft, so it did not propose deletion.'
+                  : 'ieAnod could not authorize the Gmail metadata read needed to identify this message, so it did not propose deletion.',
             );
           let observed: unknown;
           try {
@@ -2460,7 +2460,7 @@ async function initializeApplication(
           } catch (error) {
             options.signal?.throwIfAborted();
             throw new Error(
-              `The Gmail ${deletingDraft ? 'draft' : 'metadata'} read failed: ${safeIntegrationFailure(error)} Nod did not ask for approval or delete the ${item}.`,
+              `The Gmail ${deletingDraft ? 'draft' : 'metadata'} read failed: ${safeIntegrationFailure(error)} ieAnod did not ask for approval or delete the ${item}.`,
             );
           }
           await ledger.action(turn.turnId, readAction, readVerdict.basis);
@@ -2474,7 +2474,7 @@ async function initializeApplication(
           } else target = gmailMessageTarget(observed, itemId);
           if (!target)
             throw new Error(
-              `Nod cannot verify which Gmail ${item} this would delete, so it did not ask for approval or delete it.`,
+              `ieAnod cannot verify which Gmail ${item} this would delete, so it did not ask for approval or delete it.`,
             );
         }
         const result = await approvals.request(turn, action, prepared, {
@@ -2598,7 +2598,7 @@ async function initializeApplication(
     developerIds: desktopMode ? new Set() : new Set([ownerId]),
     start: welcome,
     prepare: prepareRuntime,
-    onboardingMissing: async () => (adapters.model.configured ? null : 'brain'),
+    onboardingMissing: async () => null,
     traces: adapters.traces?.available ?? false,
     onTraces: (enabled) => adapters.traces?.configure({ enabled }),
     updatesEmail: onboardingProfile.available,

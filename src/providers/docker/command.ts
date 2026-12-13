@@ -270,7 +270,7 @@ export async function runWorkspaceCommand(options: {
   drainTimeoutMs?: number;
 }): Promise<{ stdout: Buffer; stderr: Buffer; exitCode: number }> {
   if (!/^nod-workspace(?:-[a-zA-Z0-9_-]+)?$/.test(options.container))
-    throw new Error('WORKSPACE_CONTAINER must identify a Nod workspace.');
+    throw new Error('WORKSPACE_CONTAINER must identify a ieAnod workspace.');
   const id = threadIdentity(options.threadId);
   return runSupervisedCommand({
     ...options,
@@ -334,7 +334,7 @@ function runSupervisedCommand(options: {
       return reject(
         new WorkspaceCommandError(
           true,
-          'The workspace is unavailable. Start its container and restart Nod.',
+          'The workspace is unavailable. Start its container and restart ieAnod.',
         ),
       );
     }
@@ -367,7 +367,7 @@ function runSupervisedCommand(options: {
       reject(
         new WorkspaceCommandError(
           true,
-          'The workspace command did not stop safely. Restart Nod before continuing.',
+          'The workspace command did not stop safely. Restart ieAnod before continuing.',
         ),
       );
     };

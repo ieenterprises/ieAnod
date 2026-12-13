@@ -42,9 +42,9 @@ function PrivateFormFrame({
   return (
     <Element className={embedded ? 'credential-embedded' : 'credential-page'}>
       {!embedded && (
-        <a href="/" onClick={returnToChat} className="credential-brand" aria-label="Nod home">
+        <a href="/" onClick={returnToChat} className="credential-brand" aria-label="ieAnod home">
           <BrandMark />
-          <span>Nod</span>
+          <span>ieAnod</span>
         </a>
       )}
       {children}
@@ -126,7 +126,7 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
         }
       } catch {
         if (!controller.signal.aborted && version === updates.current)
-          setError('This payment request is unavailable. Ask Nod to check the checkout.');
+          setError('This payment request is unavailable. Ask ieAnod to check the checkout.');
       }
     };
     void refresh();
@@ -170,7 +170,7 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
     } catch {
       if (!controller.signal.aborted) {
         setStatus('uncertain');
-        setError('The result is not confirmed. Ask Nod to check the order before another attempt.');
+        setError('The result is not confirmed. Ask ieAnod to check the order before another attempt.');
         try {
           const result = await api<{ status: PaymentStatus }>(`${path}/status`, {
             signal: controller.signal,
@@ -208,10 +208,10 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
         {saving || status === 'entering' ? (
           <Loading label="Submitting your card…" />
         ) : status === 'submitted' ? (
-          <p>Nod will check the result and continue your task in the same conversation.</p>
+          <p>ieAnod will check the result and continue your task in the same conversation.</p>
         ) : status === 'uncertain' ? (
           <p>
-            The card may have reached the website. Ask Nod to check the order before another
+            The card may have reached the website. Ask ieAnod to check the order before another
             attempt.
           </p>
         ) : status === 'expired' ? (
@@ -399,7 +399,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
       {},
       () => setRetried(true),
       uncertain
-        ? 'Nod could not check this sign-in step. Return to chat and ask Nod to inspect the page.'
+        ? 'ieAnod could not check this sign-in step. Return to chat and ask ieAnod to inspect the page.'
         : 'A new sign-in step could not be requested. Return to chat to check this task.',
     );
   }
@@ -436,7 +436,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
       '/method',
       { methodId },
       submitted,
-      'This method could not continue. Ask Nod to check the sign-in page.',
+      'This method could not continue. Ask ieAnod to check the sign-in page.',
     );
   }
   function useSaved(entryId: string) {
@@ -457,7 +457,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
         listed = true;
         setManager({ stage: 'list', account, logins: result.logins });
       },
-      `Nod couldn’t open ${managerName}. Try again.`,
+      `ieAnod couldn’t open ${managerName}. Try again.`,
       true,
     );
     if (!listed)
@@ -491,7 +491,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
       '',
       input,
       submitted,
-      'The sign-in response could not be confirmed. Ask Nod to check the website before another attempt.',
+      'The sign-in response could not be confirmed. Ask ieAnod to check the website before another attempt.',
       true,
     );
   }
@@ -507,7 +507,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
         {saving && manager?.stage === 'waiting' ? (
           <div className="credential-complete" role="status" aria-live="polite">
             <h1>Approve in {managerName}</h1>
-            <p>{managerName} asks before Nod can read your logins.</p>
+            <p>{managerName} asks before ieAnod can read your logins.</p>
             <Loading label={`Waiting for ${managerName}…`} />
           </div>
         ) : saving ? (
@@ -540,7 +540,7 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
             <LockKeyhole size={32} />
             <h1>
               {retried
-                ? 'Nod is continuing the sign-in.'
+                ? 'ieAnod is continuing the sign-in.'
                 : uncertain
                   ? 'The result is unknown.'
                   : 'This link has expired.'}
@@ -549,8 +549,8 @@ function CredentialForm({ id, embedded, onClose, onRequestChange }: PrivateFormP
               {retried
                 ? 'Return to chat to follow this task.'
                 : uncertain
-                  ? 'The sign-in may have reached the website. Ask Nod to check its result before another attempt.'
-                  : 'Ask Nod to check the sign-in page again.'}
+                  ? 'The sign-in may have reached the website. Ask ieAnod to check its result before another attempt.'
+                  : 'Ask ieAnod to check the sign-in page again.'}
             </p>
             {!retried && (
               <Button disabled={saving} onClick={() => void retry()}>

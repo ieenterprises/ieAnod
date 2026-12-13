@@ -588,7 +588,7 @@ function Card({
   );
 }
 
-export function Brain({ arrived, onNext, onBack }: StepProps) {
+export function Brain({ arrived, onNext, onBack, onSkip }: StepProps) {
   const { revealed, typing, done, skip } = useReveal(sequence, { enabled: arrived === 'forward' });
   const c = useConnect();
   const [picked, setPicked] = useState<ModelProvider>();
@@ -809,6 +809,15 @@ export function Brain({ arrived, onNext, onBack }: StepProps) {
         show={revealed >= 3}
         onBack={view === 'setup' ? back : (keepCurrent ?? onBack)}
         backLabel={keepCurrent ? 'Keep current' : 'Back'}
+        onSkip={
+          !c.ready
+            ? () => {
+                onSkip?.();
+                onNext();
+              }
+            : undefined
+        }
+        skipLabel="Skip for now"
         busy={c.locked}
         onNext={onNext}
         nextDisabled={!c.ready || c.models.busy || c.checking || c.signingIn}

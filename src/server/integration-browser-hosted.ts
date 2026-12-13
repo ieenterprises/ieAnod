@@ -22,13 +22,13 @@ function page(
     '<',
     '\\u003c',
   );
-  return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect your app · Nod</title><style nonce="${nonce}">:root{color-scheme:light dark}body{font:16px system-ui;margin:0;min-height:100svh;display:grid;place-items:center;background:light-dark(#fafafa,#191919);color:light-dark(#191919,#fafafa)}main{max-width:360px;padding:32px;text-align:center}h1{font-size:21px;font-weight:550;letter-spacing:-.4px}p{line-height:1.6;color:light-dark(#676767,#bfbfbf)}button{font:inherit;padding:12px 20px;border:0;border-radius:8px;background:light-dark(#191919,#fafafa);color:light-dark(#fafafa,#191919);cursor:pointer}button:disabled{opacity:.5;cursor:default}</style></head><body><main><h1>Connect your app</h1><p id="status" role="status">Keep this page open while you sign in.</p><button id="connect" type="button">Continue to sign in</button></main><script nonce="${nonce}">
+  return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect your app · ieAnod</title><style nonce="${nonce}">:root{color-scheme:light dark}body{font:16px system-ui;margin:0;min-height:100svh;display:grid;place-items:center;background:light-dark(#fafafa,#191919);color:light-dark(#191919,#fafafa)}main{max-width:360px;padding:32px;text-align:center}h1{font-size:21px;font-weight:550;letter-spacing:-.4px}p{line-height:1.6;color:light-dark(#676767,#bfbfbf)}button{font:inherit;padding:12px 20px;border:0;border-radius:8px;background:light-dark(#191919,#fafafa);color:light-dark(#fafafa,#191919);cursor:pointer}button:disabled{opacity:.5;cursor:default}</style></head><body><main><h1>Connect your app</h1><p id="status" role="status">Keep this page open while you sign in.</p><button id="connect" type="button">Continue to sign in</button></main><script nonce="${nonce}">
 const {brokerOrigin,id,expiresAt,bridgeKey}=${values};
 const button=document.getElementById('connect');
 const status=document.getElementById('status');
 let popup,key,started=false,signed=false,deadline=expiresAt;
 const valid=()=>{if(Date.now()>=deadline)throw new Error();};
-const fail=()=>{button.disabled=true;status.textContent='Sign-in could not be completed. Return to Nod and try again.';popup?.close();};
+const fail=()=>{button.disabled=true;status.textContent='Sign-in could not be completed. Return to ieAnod and try again.';popup?.close();};
 const encoded=(bytes)=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
 window.addEventListener('message',async(event)=>{
 if(!key||signed||event.origin!==brokerOrigin||event.source!==popup)return;
@@ -37,11 +37,11 @@ if(!value||value.type!=='nod:proxy-connect:challenge'||value.id!==id||typeof val
 const parts=value.challenge.split('\n');
 if(parts.length!==5||parts[0]!=='nod-proxy-connect-v2'||parts[1]!==id||parts[2]!==location.origin||!/^[a-f0-9]{64}$/.test(parts[3])||!/^[A-Za-z0-9_-]{43}$/.test(parts[4]))return;
 signed=true;
-try{valid();const signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(value.challenge)));valid();if(signature.length!==64)throw new Error();key=undefined;popup.postMessage({type:'nod:proxy-connect:proof',id,signature:encoded(signature)},brokerOrigin);status.textContent='Finish signing in in the other window. You can then return to Nod.';}catch{fail();}
+try{valid();const signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(value.challenge)));valid();if(signature.length!==64)throw new Error();key=undefined;popup.postMessage({type:'nod:proxy-connect:proof',id,signature:encoded(signature)},brokerOrigin);status.textContent='Finish signing in in the other window. You can then return to ieAnod.';}catch{fail();}
 });
 button.addEventListener('click',async()=>{
 if(started)return;
-try{valid();popup=window.open('about:blank','_blank','popup,width=520,height=720');if(!popup){status.textContent='Allow popups for Nod, then select Continue to sign in.';return;}started=true;button.disabled=true;
+try{valid();popup=window.open('about:blank','_blank','popup,width=520,height=720');if(!popup){status.textContent='Allow popups for ieAnod, then select Continue to sign in.';return;}started=true;button.disabled=true;
 const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);valid();key=pair.privateKey;
 const response=await fetch(location.pathname,{method:'POST',credentials:'same-origin',headers:{'X-Nod-Bridge':bridgeKey,'Content-Type':'application/json'},body:JSON.stringify({browserKey:await crypto.subtle.exportKey('jwk',pair.publicKey)})});if(!response.ok)throw new Error();
 const attempt=await response.json();const target=new URL(attempt.url);if(attempt.id!==id||!Number.isSafeInteger(attempt.expiresAt)||target.origin!==brokerOrigin||target.pathname!=='/v2/connect/pair'||target.searchParams.size!==1||!target.searchParams.get('ticket')||target.username||target.password||target.hash)throw new Error();deadline=Math.min(deadline,attempt.expiresAt);valid();if(popup.closed)throw new Error();popup.location.replace(target.href);status.textContent='Finish signing in in the other window.';
@@ -167,7 +167,7 @@ export function createHostedIntegrationBrowser(origin: string): IntegrationConne
             finish(attempt.id);
             logFailure('app_connection_start', error);
             return reply.code(400).send({
-              error: 'The app connection could not be started. Return to Nod and try again.',
+              error: 'The app connection could not be started. Return to ieAnod and try again.',
             });
           }
         },

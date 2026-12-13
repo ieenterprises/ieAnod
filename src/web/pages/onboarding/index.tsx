@@ -179,8 +179,6 @@ export function Onboarding({
         if (!current) return;
         const ready = modelReady(models);
         setModelOk(ready);
-        if (!ready && index > onboardingSteps.indexOf('brain'))
-          setPosition({ step: 'brain', arrived: 'forward' });
         if (ready)
           setPosition((position) =>
             position.step === 'brain' ? { step: 'privacy', arrived: 'forward' } : position,
@@ -349,7 +347,7 @@ export function Onboarding({
     (waitingForServices || preparation !== 'ready' || completionFailed || runtimeError)
   ) {
     const failure =
-      runtimeError || error || (preparation === 'failed' ? 'Nod couldn’t finish setup.' : '');
+      runtimeError || error || (preparation === 'failed' ? 'ieAnod couldn’t finish setup.' : '');
     const runtime = runtimeStatus?.runtime;
     const activeRuntime = runtime && runtime.phase !== 'ready' ? runtime : runtimeStatus;
     const title =

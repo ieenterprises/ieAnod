@@ -35,7 +35,7 @@ export function LocalFilesKeepOut() {
         <span>Kept out of local files</span>
       </div>
       <p className="field-hint">
-        Nod never opens or changes anything in these folders. Tell Nod to add one; only you can
+        ieAnod never opens or changes anything in these folders. Tell ieAnod to add one; only you can
         remove it here.
       </p>
       {data.paths.map((folder) => (
@@ -44,7 +44,7 @@ export function LocalFilesKeepOut() {
           <Button
             variant="ghost"
             size="sm"
-            aria-label={`Let Nod into ${folder} again`}
+            aria-label={`Let ieAnod into ${folder} again`}
             disabled={busy}
             onClick={() => void letIn(folder)}
           >
