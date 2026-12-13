@@ -1,23 +1,6 @@
 name: Docs
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/**'
-      - 'public/fonts/Geist*'
-      - 'public/logos/**'
-      - 'src/shared/app-links.ts'
-      - 'src/shared/app-pages.json'
-      - '.github/workflows/docs.yml'
-  pull_request:
-    paths:
-      - 'docs/**'
-      - 'public/fonts/Geist*'
-      - 'public/logos/**'
-      - 'src/shared/app-links.ts'
-      - 'src/shared/app-pages.json'
-      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 permissions:

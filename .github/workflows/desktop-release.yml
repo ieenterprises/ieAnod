@@ -1,9 +1,6 @@
 name: Build desktop release
 
 on:
-  push:
-    branches: [main]
-    paths: [desktop/release.json]
   workflow_dispatch:
     inputs:
       automatic:
