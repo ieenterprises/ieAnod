@@ -10,7 +10,6 @@ const stepNames: Record<OnboardingStep, string> = {
   email: 'Connect your email',
   brain: 'Connect an AI provider',
   privacy: 'Help improve ieAnod',
-  join: 'Stay up to date',
 };
 
 export function OnboardingFrame({

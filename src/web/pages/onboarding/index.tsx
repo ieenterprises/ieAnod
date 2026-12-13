@@ -28,7 +28,6 @@ import { Brain } from './steps/brain';
 import { Email } from './steps/email';
 import { Privacy } from './steps/privacy';
 import { About } from './steps/about';
-import { Join } from './steps/join';
 import { OnboardingFrame } from './frame';
 
 export type StepProps = {
@@ -49,7 +48,6 @@ const screens: Record<OnboardingStep, ComponentType<StepProps>> = {
   email: Email,
   brain: Brain,
   privacy: Privacy,
-  join: Join,
 };
 
 function mineEmail() {
@@ -332,8 +330,8 @@ export function Onboarding({
     }
     if (step === 'about' && mining) mineEmail();
     if (step === 'brain' && mining) mineEmail();
-    if (step !== 'join' && step !== 'preferences') return void go(1);
-    if (desktop && step === 'join') return setPosition({ step: 'preferences', arrived: 'forward' });
+    if (step !== 'privacy' && step !== 'preferences') return void go(1);
+    if (desktop && step === 'privacy') return setPosition({ step: 'preferences', arrived: 'forward' });
     if (finishing) return;
     setWaitingForServices(preparation !== 'ready' || Boolean(runtimeError));
     setError('');
@@ -417,7 +415,7 @@ export function Onboarding({
           onNext={next}
           onBack={() => void go(-1)}
           onSkip={skipped}
-          nextLabel={!desktop && step === 'join' ? 'Start chatting' : undefined}
+          nextLabel={!desktop && step === 'privacy' ? 'Start chatting' : undefined}
           usageShared={usageShared}
           updatesEmail={updatesEmail}
           traces={
