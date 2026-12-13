@@ -139,7 +139,11 @@ export function createAccountSession(options: {
     }
   }
   function guard(request: FastifyRequest, reply: FastifyReply) {
-    if (request.headers.origin !== origin || request.headers['sec-fetch-site'] === 'cross-site') {
+    const relaxHost = process.env.NOD_RELAX_HOST_CHECK === 'true';
+    if (
+      (!relaxHost && request.headers.origin !== origin) ||
+      request.headers['sec-fetch-site'] === 'cross-site'
+    ) {
       reply.code(403).send({ error: 'This origin is not permitted.' });
       return false;
     }

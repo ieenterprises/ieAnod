@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { MessageSquare } from '../../components/icons';
+import { apiResponse } from '../../lib/api';
 import { onboardingSteps, type OnboardingStep } from '../../../shared/onboarding';
 import { NodGlyph } from '../../components/motion';
 import { Button } from '../../components/ui';
@@ -64,6 +65,21 @@ export function OnboardingFrame({
                 <span className="ob-header-label">Feedback</span>
               </Button>
             )}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ob-feedback"
+              onClick={() => {
+                void apiResponse('/api/auth/signout', { method: 'POST' })
+                  .catch(() => undefined)
+                  .finally(() => {
+                    window.location.href = '/';
+                  });
+              }}
+              aria-label="Sign out"
+            >
+              Sign out
+            </Button>
           </div>
         </header>
       )}
