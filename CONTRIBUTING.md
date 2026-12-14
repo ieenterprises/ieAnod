@@ -1,19 +1,19 @@
-# Contributing to Nod
+# Contributing to ieAnod
 
-Thanks for helping improve Nod. The full guide is in the docs: [Contribute to Nod](docs/src/content/docs/contribute/index.mdx). This page has the essentials.
+Thanks for helping improve ieAnod. The full guide is in the docs: [Contribute to ieAnod](docs/src/content/docs/contribute/index.mdx). This page has the essentials.
 
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to help
 
-- **Report a bug** with the [bug report form](https://github.com/n8n-io/nod/issues/new/choose).
-- **Ask a question or share an idea** in [Discussions](https://github.com/n8n-io/nod/discussions).
+- **Report a bug** with the [bug report form](https://github.com/ieenterprises/ieAnod/issues/new/choose).
+- **Ask a question or share an idea** in [Discussions](https://github.com/ieenterprises/ieAnod/discussions).
 - **Report a vulnerability** privately, as described in the [security policy](SECURITY.md). Never in a public issue.
 - **Send a pull request.** For anything larger than a small fix, open an issue or discussion first.
 
 ## Set up and check
 
-Follow [Install from source](docs/src/content/docs/get-started/install-from-source.mdx), then run Nod with automatic reload:
+Follow [Install from source](docs/src/content/docs/get-started/install-from-source.mdx), then run ieAnod with automatic reload:
 
 ```sh
 pnpm run dev
@@ -36,4 +36,4 @@ A maintainer reviews every change. See [Pull requests](docs/src/content/docs/con
 
 ## License
 
-Nod is licensed under the [Apache License 2.0](LICENSE). Contributions you submit are licensed under the same terms, as section 5 of the license describes.
+ieAnod is licensed under the [Apache License 2.0](LICENSE). Contributions you submit are licensed under the same terms, as section 5 of the license describes.

@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { chmod, link, lstat, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
@@ -170,8 +170,47 @@ export function registerLocalAccess(
       return reply.code(403).send({ error: 'Cross-site requests are not permitted.' });
   });
   if (!desktop) {
+    const userCookie = `ieanod-user-${port}`;
+    const secureSuffix = origin?.protocol === 'https:' ? '; Secure' : '';
     const cookieHeader = (maxAge = 34560000) =>
-      `${cookie}=${maxAge > 0 ? access.key : ''}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${origin?.protocol === 'https:' ? '; Secure' : ''}`;
+      `${cookie}=${maxAge > 0 ? access.key : ''}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureSuffix}`;
+    const signUserId = (userId: string) =>
+      `${userId}.${createHmac('sha256', access.key).update(userId).digest('base64url')}`;
+    const userCookieHeader = (userId: string, maxAge = 34560000) =>
+      `${userCookie}=${maxAge > 0 && userId ? signUserId(userId) : ''}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureSuffix}`;
+    const currentUserId = (request: FastifyRequest): string | undefined => {
+      const raw = request.headers.cookie
+        ?.split(';')
+        .map((part) => part.trim())
+        .find((part) => part.startsWith(`${userCookie}=`))
+        ?.slice(userCookie.length + 1);
+      if (!raw) return undefined;
+      const dot = raw.lastIndexOf('.');
+      if (dot <= 0) return undefined;
+      const id = raw.slice(0, dot);
+      const sig = raw.slice(dot + 1);
+      const expectedSig = createHmac('sha256', access.key).update(id).digest('base64url');
+      const a = Buffer.from(sig);
+      const b = Buffer.from(expectedSig);
+      return a.length === b.length && timingSafeEqual(a, b) ? id : undefined;
+    };
+    const ensureUsersTable = async () => {
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS ieanod_users (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+          name text NOT NULL,
+          email text UNIQUE NOT NULL,
+          password_hash text NOT NULL,
+          subscribed boolean NOT NULL DEFAULT false,
+          subscription_plan text NOT NULL DEFAULT 'free',
+          subscribed_at timestamptz,
+          created_at timestamptz NOT NULL DEFAULT now()
+        );
+        ALTER TABLE ieanod_users ADD COLUMN IF NOT EXISTS subscribed boolean NOT NULL DEFAULT false;
+        ALTER TABLE ieanod_users ADD COLUMN IF NOT EXISTS subscription_plan text NOT NULL DEFAULT 'free';
+        ALTER TABLE ieanod_users ADD COLUMN IF NOT EXISTS subscribed_at timestamptz;
+      `);
+    };
 
     app.post('/api/access', { bodyLimit: 4096 }, async (request, reply) => {
       if (!matches((request.body as { key?: unknown } | undefined)?.key))
@@ -195,15 +234,7 @@ export function registerLocalAccess(
       if (password.length < 6 || password.length > 200)
         return reply.code(400).send({ error: 'Password must be at least 6 characters.' });
 
-      await pool.query(`
-        CREATE TABLE IF NOT EXISTS ieanod_users (
-          id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-          name text NOT NULL,
-          email text UNIQUE NOT NULL,
-          password_hash text NOT NULL,
-          created_at timestamptz NOT NULL DEFAULT now()
-        );
-      `);
+      await ensureUsersTable();
       const existing = await pool.query('SELECT id FROM ieanod_users WHERE email = $1', [email]);
       if (existing.rowCount && existing.rowCount > 0)
         return reply
@@ -213,14 +244,30 @@ export function registerLocalAccess(
       const salt = randomBytes(16).toString('hex');
       const derived = scryptSync(password, salt, 64).toString('hex');
       const passwordHash = `${salt}:${derived}`;
-      await pool.query(
-        'INSERT INTO ieanod_users (name, email, password_hash) VALUES ($1, $2, $3)',
+      const inserted = await pool.query<{
+        id: string;
+        name: string;
+        email: string;
+        subscribed: boolean;
+        subscription_plan: string;
+      }>(
+        'INSERT INTO ieanod_users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email, subscribed, subscription_plan',
         [name, email, passwordHash],
       );
+      const user = inserted.rows[0];
       return reply
-        .header('Set-Cookie', cookieHeader())
+        .header('Set-Cookie', [cookieHeader(), userCookieHeader(user.id)])
         .code(200)
-        .send({ ok: true, user: { name, email } });
+        .send({
+          ok: true,
+          user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            subscribed: user.subscribed,
+            subscriptionPlan: user.subscription_plan,
+          },
+        });
     });
 
     app.post('/api/auth/signin', { bodyLimit: 8192 }, async (request, reply) => {
@@ -230,17 +277,16 @@ export function registerLocalAccess(
       if (!email || !password)
         return reply.code(400).send({ error: 'Please enter your email and password.' });
 
-      await pool.query(`
-        CREATE TABLE IF NOT EXISTS ieanod_users (
-          id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-          name text NOT NULL,
-          email text UNIQUE NOT NULL,
-          password_hash text NOT NULL,
-          created_at timestamptz NOT NULL DEFAULT now()
-        );
-      `);
-      const result = await pool.query<{ name: string; email: string; password_hash: string }>(
-        'SELECT name, email, password_hash FROM ieanod_users WHERE email = $1',
+      await ensureUsersTable();
+      const result = await pool.query<{
+        id: string;
+        name: string;
+        email: string;
+        password_hash: string;
+        subscribed: boolean;
+        subscription_plan: string;
+      }>(
+        'SELECT id, name, email, password_hash, subscribed, subscription_plan FROM ieanod_users WHERE email = $1',
         [email],
       );
       const row = result.rows[0];
@@ -255,13 +301,111 @@ export function registerLocalAccess(
         return reply.code(401).send({ error: 'Invalid email or password.' });
 
       return reply
-        .header('Set-Cookie', cookieHeader())
+        .header('Set-Cookie', [cookieHeader(), userCookieHeader(row.id)])
         .code(200)
-        .send({ ok: true, user: { name: row.name, email: row.email } });
+        .send({
+          ok: true,
+          user: {
+            id: row.id,
+            name: row.name,
+            email: row.email,
+            subscribed: row.subscribed,
+            subscriptionPlan: row.subscription_plan,
+          },
+        });
+    });
+
+    app.get('/api/auth/profile', async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
+      const userId = currentUserId(request);
+      if (!userId) return { user: null };
+      await ensureUsersTable();
+      const result = await pool.query<{
+        id: string;
+        name: string;
+        email: string;
+        subscribed: boolean;
+        subscription_plan: string;
+        subscribed_at: string | null;
+        created_at: string;
+      }>(
+        'SELECT id, name, email, subscribed, subscription_plan, subscribed_at, created_at FROM ieanod_users WHERE id = $1',
+        [userId],
+      );
+      const row = result.rows[0];
+      if (!row) return { user: null };
+      return {
+        user: {
+          id: row.id,
+          name: row.name,
+          email: row.email,
+          subscribed: row.subscribed,
+          subscriptionPlan: row.subscription_plan,
+          subscribedAt: row.subscribed_at,
+          createdAt: row.created_at,
+        },
+      };
+    });
+
+    app.post('/api/auth/subscribe', { bodyLimit: 4096 }, async (request, reply) => {
+      const userId = currentUserId(request);
+      if (!userId)
+        return reply.code(401).send({ error: 'Sign in with your email account to manage your subscription.' });
+      const body = (request.body ?? {}) as { subscribed?: unknown; plan?: unknown };
+      const subscribed = body.subscribed !== false;
+      const plan =
+        subscribed && typeof body.plan === 'string' && body.plan.trim()
+          ? body.plan.trim().slice(0, 40)
+          : subscribed
+            ? 'pro'
+            : 'free';
+      await ensureUsersTable();
+      const updated = await pool.query<{
+        id: string;
+        name: string;
+        email: string;
+        subscribed: boolean;
+        subscription_plan: string;
+        subscribed_at: string | null;
+        created_at: string;
+      }>(
+        `UPDATE ieanod_users
+         SET subscribed = $2,
+             subscription_plan = $3,
+             subscribed_at = CASE WHEN $2 THEN COALESCE(subscribed_at, now()) ELSE NULL END
+         WHERE id = $1
+         RETURNING id, name, email, subscribed, subscription_plan, subscribed_at, created_at`,
+        [userId, subscribed, plan],
+      );
+      const row = updated.rows[0];
+      if (!row) return reply.code(404).send({ error: 'User profile not found.' });
+      return {
+        user: {
+          id: row.id,
+          name: row.name,
+          email: row.email,
+          subscribed: row.subscribed,
+          subscriptionPlan: row.subscription_plan,
+          subscribedAt: row.subscribed_at,
+          createdAt: row.created_at,
+        },
+      };
+    });
+
+    app.delete('/api/auth/profile', async (request, reply) => {
+      const userId = currentUserId(request);
+      if (!userId)
+        return reply.code(401).send({ error: 'Sign in with your email account to delete your profile.' });
+      await ensureUsersTable();
+      await pool.query('DELETE FROM ieanod_users WHERE id = $1', [userId]);
+      return reply
+        .header('Set-Cookie', [cookieHeader(0), userCookieHeader('', 0)])
+        .code(200)
+        .send({ ok: true });
     });
 
     app.post('/api/auth/signout', { bodyLimit: 4096 }, async (_request, reply) => {
-      return reply.header('Set-Cookie', cookieHeader(0)).code(204).send();
+      return reply.header('Set-Cookie', [cookieHeader(0), userCookieHeader('', 0)]).code(204).send();
     });
   }
 }

@@ -26,6 +26,7 @@ import { ModelSettings } from './models';
 import { VoiceSettings } from './voice-settings';
 import { Memory, type MemoryNavigationState } from '../pages/memory';
 import { GeneralPreferences, QuietHours } from './settings-preferences';
+import { UserProfile } from './user-profile';
 import { SettingsDraftContext, useSettingsDrafts } from './settings-drafts';
 import { ActionMenu, ActionMenuItem } from './action-menu';
 import { BrowserNotificationSettings } from './browser-notifications';
@@ -402,6 +403,7 @@ export function AccountSettings({
                     <h2 id={`${id}-general`} tabIndex={-1}>
                       General
                     </h2>
+                    <UserProfile />
                     <GeneralPreferences account={account} native={native} desktop={desktop} />
                   </section>
                   <section className="settings-category" aria-labelledby={`${id}-notifications`}>
